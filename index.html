@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>イレスコ無料【学びの選択肢】診断</title>
+  <style>
+    body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; background-color: #f7fafc; color: #333; margin: 0; padding: 15px; line-height: 1.6; }
+    .container { max-width: 600px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    h1 { font-size: 22px; text-align: center; color: #2b6cb0; margin-top: 0; margin-bottom: 5px; }
+    .intro-text { font-size: 13px; color: #718096; text-align: left; margin-bottom: 25px; background: #edf2f7; padding: 15px; border-radius: 8px; }
+    .question-block { display: none; }
+    .question-block.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+    .q-title { font-size: 16px; font-weight: bold; color: #2d3748; margin-bottom: 15px; border-left: 4px solid #3182ce; padding-left: 10px; }
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    button.option-btn { background: #edf2f7; border: 2px solid transparent; padding: 16px; border-radius: 8px; font-size: 15px; cursor: pointer; text-align: left; transition: all 0.2s; color: #4a5568; }
+    button.option-btn:hover { background: #e2e8f0; border-color: #cbd5e1; }
+    .checkbox-label { display: block; background: #edf2f7; padding: 16px; border-radius: 8px; cursor: pointer; margin-bottom: 10px; font-size: 15px; color: #4a5568; transition: all 0.2s; }
+    .checkbox-label:hover { background: #e2e8f0; }
+    .checkbox-label input[type="checkbox"] { transform: scale(1.3); margin-right: 10px; }
+    .btn-action { background: #3182ce; color: white; text-align: center; font-weight: bold; padding: 16px; border-radius: 8px; border: none; font-size: 16px; cursor: pointer; margin-top: 25px; width: 100%; box-shadow: 0 4px 6px rgba(49, 130, 206, 0.3); transition: background 0.3s; }
+    .btn-action:hover { background: #2b6cb0; }
+    .result-header { text-align: center; margin-bottom: 25px; }
+    .result-type { font-size: 20px; color: #dd6b20; font-weight: bold; margin-top: 10px; }
+    .result-section { background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; margin-bottom: 20px; }
+    .result-section h3 { font-size: 16px; color: #2b6cb0; margin-top: 0; margin-bottom: 10px; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+    .recommended-class { font-size: 20px; font-weight: bold; color: #c53030; text-align: center; padding: 15px; background: #fed7d7; border-radius: 8px; margin: 15px 0; }
+    .cta-btn { display: block; background: #dd6b20; color: #fff; text-align: center; padding: 18px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px; box-shadow: 0 4px 6px rgba(221, 107, 32, 0.3); margin-top: 25px; }
+    .schedule-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    .schedule-table th, .schedule-table td { border: 1px solid #cbd5e1; padding: 8px 5px; text-align: center; }
+    .schedule-table th { background-color: #edf2f7; font-weight: bold; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>イレスコ無料【学びの選択肢】診断</h1>
+
+  <div class="intro-text" id="intro-text">
+    お子様と保護者様のタイプ、将来への不安や検討中の環境を整理し、いまピッタリな「学びの選択肢」をご提案します。<br><br>
+    <span style="color: #2b6cb0; font-weight: bold;">※判定には中学受験塾や基礎学習塾なども含め、客観的に分析します。</span><br>
+    ※本診断は無料の簡易版です。「最も近いもの」をお選びください。（所要時間：約1分）
+  </div>
+
+  <!-- Q1 -->
+  <div id="q1" class="question-block active">
+    <div class="q-title">Q1. お子様の普段の好みや行動として、一番近いものはどれですか？</div>
+    <div class="options">
+      <button class="option-btn" onclick="nextQ(1, 'q2', 'A')">A. レゴや工作など「何かを組み立てる・作る」こと</button>
+      <button class="option-btn" onclick="nextQ(1, 'q2', 'B')">B. 初めての場所や、新しい体験・人と触れ合うこと</button>
+      <button class="option-btn" onclick="nextQ(1, 'q2', 'C')">C. 「なんで？」と疑問を持ち、大人と質問や会話をすること</button>
+      <button class="option-btn" onclick="nextQ(1, 'q2', 'D')">D. 一番を目指したり、自分の考えを人に伝えること</button>
+      <button class="option-btn" onclick="nextQ(1, 'q2', 'E')">E. 決められたルールや手順通りに、課題をこなすこと</button>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div id="q2" class="question-block">
+    <div class="q-title">Q2. 保護者様が一番大切にしたい関わり方はどれですか？</div>
+    <div class="options">
+      <button class="option-btn" onclick="nextQ(2, 'q3', 'A')">A. 親子で一緒に体験し、家庭での対話を増やしたい</button>
+      <button class="option-btn" onclick="nextQ(2, 'q3', 'B')">B. 子どもの「やりたい」を尊重し、陰で応援してあげたい</button>
+      <button class="option-btn" onclick="nextQ(2, 'q3', 'C')">C. 基礎学力や語学資格など、確実な成果・実績を持たせたい</button>
+      <button class="option-btn" onclick="nextQ(2, 'q3', 'D')">D. 細かく関わるより、専門のプロ・教室に任せたい</button>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div id="q3" class="question-block">
+    <div class="q-title">Q3. お子様の『将来・大人になった時』を考えた時、特に感じる不安は何ですか？（※最大2つ）</div>
+    <div class="options">
+      <label class="checkbox-label"><input type="checkbox" name="q3" value="1"> 1. AI時代、暗記学習だけで将来通用するか不安</label>
+      <label class="checkbox-label"><input type="checkbox" name="q3" value="2"> 2. お金や社会の仕組みなど「生きる力」を学ぶ機会がない</label>
+      <label class="checkbox-label"><input type="checkbox" name="q3" value="3"> 3. 英語の必要性を感じるが、学校の授業だけでは不安</label>
+      <label class="checkbox-label"><input type="checkbox" name="q3" value="4"> 4. 夢や目標がなく受け身で、ゲームや動画ばかり見ている</label>
+      <label class="checkbox-label"><input type="checkbox" name="q3" value="5"> 5. 中学受験の迷い / テスト対策だけ追わせたくない</label>
+      <label class="checkbox-label"><input type="checkbox" name="q3" value="6"> 6. 学校のテストの点数や、学習習慣自体が定着していない</label>
+    </div>
+    <button class="btn-action" onclick="handleQ3()">次へ</button>
+  </div>
+
+  <!-- Q4 -->
+  <div id="q4" class="question-block">
+    <div class="q-title">Q4. お子様のこれからの学びとして、近々検討しているものはありますか？</div>
+    <div class="options">
+      <button class="option-btn" onclick="showResult('A')">A. 学習塾・進学塾（集団・個別など）</button>
+      <button class="option-btn" onclick="showResult('B')">B. 専門教室（英語・プログラミング・ロボットなど）</button>
+      <button class="option-btn" onclick="showResult('C')">C. 通信教育・タブレット学習</button>
+      <button class="option-btn" onclick="showResult('D')">D. 家庭学習（本人の自主学習）</button>
+      <button class="option-btn" onclick="showResult('E')">E. 家庭学習（保護者のフォローや家庭教師）</button>
+      <button class="option-btn" onclick="showResult('F')">F. 特に決めていない／これから検討したい</button>
+    </div>
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="result" class="question-block">
+    <div class="result-header">
+      <h2 style="color:#2b6cb0; margin:0;">診断完了！</h2>
+      <div class="result-type" id="res-type-name">〇〇タイプ × 〇〇パートナー</div>
+    </div>
+
+    <div class="result-section">
+      <h3>■ お子様の強みと保護者様の役割</h3>
+      <p id="res-strength" style="font-size:14px; margin-bottom:0;"></p>
+    </div>
+
+    <div class="result-section">
+      <h3>■ あなたのご家庭にぴったりの学び</h3>
+      <p style="font-size:14px; margin-bottom:5px;">現在抱えられているご不安とお子様のタイプから、以下の環境が最も相性が良い判定となりました。</p>
+      <div class="recommended-class" id="res-class"></div>
+      <p id="res-reason" style="font-size:14px; margin-bottom:0; font-weight:bold;"></p>
+    </div>
+
+    <div class="result-section">
+      <h3>■ 開講スケジュールと対象学年</h3>
+      <table class="schedule-table">
+        <tr><th>曜日</th><th>クラス名</th><th>対象学年</th><th>受講料(月)</th></tr>
+        <tr><td>月曜</td><td>親子探究</td><td>小4〜6</td><td>¥10,000</td></tr>
+        <tr><td>火曜</td><td>英検＆英会話</td><td>小3〜6</td><td>¥5,500</td></tr>
+        <tr><td>水曜</td><td>人生設計</td><td>小4〜6</td><td>¥5,000</td></tr>
+        <tr><td>木曜</td><td>世界のトビラ</td><td>小3〜6</td><td>¥5,000</td></tr>
+        <tr><td>金曜</td><td>ロボット</td><td>小3〜6</td><td>¥6,000</td></tr>
+        <tr><td>土曜</td><td>ロボット</td><td>小1〜4</td><td>¥6,000</td></tr>
+      </table>
+    </div>
+
+    <!-- CTAボタン（GoogleフォームのURL組み込み済み） -->
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSe77v12X3SVAq5S3xHF8ybmS_hIPKWo2-mJdNLrHSdtvJAhPQ/viewform" id="cta-link" class="cta-btn" target="_blank" rel="noopener noreferrer">無料体験レッスン・見学の詳細を見る</a>
+  </div>
+
+</div>
+
+<script>
+  let answers = { q1: '', q2: '', q3: [], q4: '' };
+
+  function nextQ(qNum, nextId, val) {
+    answers['q' + qNum] = val;
+    document.getElementById('q' + qNum).classList.remove('active');
+    document.getElementById(nextId).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function handleQ3() {
+    const checkboxes = document.querySelectorAll('input[name="q3"]:checked');
+    if (checkboxes.length === 0) { alert("1つ以上選択してください。"); return; }
+    if (checkboxes.length > 2) { alert("最大2つまで選択してください。"); return; }
+
+    answers.q3 = Array.from(checkboxes).map(cb => cb.value);
+    document.getElementById('q3').classList.remove('active');
+    document.getElementById('q4').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function showResult(val) {
+    answers.q4 = val;
+    document.getElementById('q4').classList.remove('active');
+    document.getElementById('intro-text').style.display = 'none';
+    document.getElementById('result').classList.add('active');
+    window.scrollTo(0, 0);
+    calculateResult();
+  }
+
+  function calculateResult() {
+    const scores = {
+      "ロボットプログラミング×英語": 0,
+      "英検＆英会話": 0,
+      "親子探究（お金、AI、人づきあい）": 0,
+      "人生設計（夢、受験、経営）": 0,
+      "世界のトビラ": 0,
+      "中学受験専門塾": 0,
+      "基礎学習塾（公文など）": 0,
+      "大手通信教育": 0,
+      "ゲーム型プログラミング教室": 0,
+      "インターナショナルスクール": 0
+    };
+
+    if (answers.q1 === 'A') { scores["ロボットプログラミング×英語"] += 2; scores["ゲーム型プログラミング教室"] += 1; }
+    if (answers.q1 === 'B') { scores["英検＆英会話"] += 1; scores["世界のトビラ"] += 1; scores["インターナショナルスクール"] += 1; }
+    if (answers.q1 === 'C') { scores["親子探究（お金、AI、人づきあい）"] += 2; }
+    if (answers.q1 === 'D') { scores["人生設計（夢、受験、経営）"] += 2; scores["中学受験専門塾"] += 1; }
+    if (answers.q1 === 'E') { scores["基礎学習塾（公文など）"] += 2; scores["中学受験専門塾"] += 1; scores["大手通信教育"] += 1; }
+
+    if (answers.q2 === 'A') { scores["親子探究（お金、AI、人づきあい）"] += 2; scores["人生設計（夢、受験、経営）"] += 1; }
+    if (answers.q2 === 'B') { scores["ロボットプログラミング×英語"] += 1; scores["人生設計（夢、受験、経営）"] += 1; scores["世界のトビラ"] += 1; }
+    if (answers.q2 === 'C') { scores["英検＆英会話"] += 1; scores["中学受験専門塾"] += 1; scores["基礎学習塾（公文など）"] += 1; }
+    if (answers.q2 === 'D') { scores["中学受験専門塾"] += 1; scores["大手通信教育"] += 1; scores["ゲーム型プログラミング教室"] += 1; scores["インターナショナルスクール"] += 1; }
+
+    if (answers.q3.includes('1')) { scores["ロボットプログラミング×英語"] += 1; scores["親子探究（お金、AI、人づきあい）"] += 1; scores["大手通信教育"] += 1; scores["ゲーム型プログラミング教室"] += 1; }
+    if (answers.q3.includes('2')) { scores["親子探究（お金、AI、人づきあい）"] += 2; }
+    if (answers.q3.includes('3')) { scores["英検＆英会話"] += 2; scores["世界のトビラ"] += 1; scores["インターナショナルスクール"] += 1; }
+    if (answers.q3.includes('4')) { scores["ロボットプログラミング×英語"] += 1; scores["人生設計（夢、受験、経営）"] += 1; scores["世界のトビラ"] += 1; scores["ゲーム型プログラミング教室"] += 1; }
+    if (answers.q3.includes('5')) { scores["人生設計（夢、受験、経営）"] += 2; scores["中学受験専門塾"] += 2; }
+    if (answers.q3.includes('6')) { scores["基礎学習塾（公文など）"] += 2; scores["大手通信教育"] += 2; }
+
+    const bestMatch = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+    const childType = {
+      'A': "試行錯誤クリエイター",
+      'B': "好奇心チャレンジャー",
+      'C': "なぜなぜ探究スピーカー",
+      'D': "意志の強いビジョナリー",
+      'E': "きっちり積み上げ"
+    }[answers.q1];
+
+    const parentType = {
+      'A': "親子共創",
+      'B': "見守り伴走",
+      'C': "確実・安心",
+      'D': "プロフェッショナル委任"
+    }[answers.q2];
+
+    document.getElementById('res-type-name').innerText = childType + "タイプ × " + parentType + "パートナー";
+
+    let strengthText = "";
+    if (answers.q1 === 'A') strengthText = "仕組みを理解し、ご自身の手で組み立てる作業が得意な傾向があるようです。本人の「やってみたい」という気持ちを尊重し、試行錯誤できる環境を整えてあげると、才能が伸びやすいかもしれません。";
+    if (answers.q1 === 'B') strengthText = "新しい環境や体験に飛び込む好奇心や度胸があるようです。お子様の関心を否定せず、様々な世界や価値観に触れる機会を作ってあげると良さそうです。";
+    if (answers.q1 === 'C') strengthText = "「なぜ？」と物事の本質を問う力を持っている傾向があります。親御さんが一緒に考え、対話する時間を増やすことで、これからの社会で役立つ思考力が育まれやすくなります。";
+    if (answers.q1 === 'D') strengthText = "自分なりの意見やこだわりをしっかり持っているようです。頭ごなしの指導よりも、目的や将来のビジョンを共有することで、自ら進んで行動するようになるかもしれません。";
+    if (answers.q1 === 'E') strengthText = "ルールを守り、地道な努力をコツコツ積み重ねられる堅実さがあるようです。分かりやすい目標やステップを用意してあげることで、達成感が自信に繋がりやすい傾向があります。";
+    document.getElementById('res-strength').innerText = strengthText;
+
+    document.getElementById('res-class').innerText = bestMatch;
+
+    const isIresco = [
+      "ロボットプログラミング×英語",
+      "英検＆英会話",
+      "親子探究（お金、AI、人づきあい）",
+      "人生設計（夢、受験、経営）",
+      "世界のトビラ"
+    ].includes(bestMatch);
+
+    const ctaBtn = document.getElementById('cta-link');
+    let reasonText = "";
+
+    if (isIresco) {
+      reasonText = "週1回から通えるイレスコ探究ラボの「" + bestMatch + "」クラスも、選択肢の一つとして相性が良さそうです。お子様の特性を活かしながら、これからの時代に必要な力を育むきっかけになれば幸いです。";
+      ctaBtn.innerText = "無料体験レッスン・相談してみる";
+      ctaBtn.style.background = "#dd6b20";
+    } else {
+      reasonText = "現在の段階では、イレスコのような探究型の学びよりも、まずは「" + bestMatch + "」のような環境で基礎固めや専門的な対策を行うのが、お子様には合っているかもしれません。";
+      ctaBtn.innerText = "イレスコ探究ラボの取り組みも見てみる";
+      ctaBtn.style.background = "#4a5568";
+    }
+    document.getElementById('res-reason').innerText = reasonText;
+
+    const sendData = {
+      q1: answers.q1,
+      q2: answers.q2,
+      q3: answers.q3,
+      q4: answers.q4,
+      bestMatch: bestMatch
+    };
+
+    // GitHub Pages（静的サイト）では google.script.run が使えないため無効化。
+    // スプレッドシートに送信したい場合は、GASのWebアプリURL（/exec）へ fetch でPOSTしてください。
+    // const GAS_WEBHOOK_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+    // fetch(GAS_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(sendData) }).catch(() => {});
+    console.log('診断結果（GitHub版）:', sendData);
+  }
+</script>
+</body>
+</html>
